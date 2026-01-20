@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRM_Galaxy_FM</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="//unpkg.com/globe.gl"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+</head>
+
+<body>
+
+    <div id="stationSidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3 id="sidebarTitle">Stations</h3>
+            <span id="closeSidebar">&times;</span>
+        </div>
+        <div id="stationList" class="station-list-container">
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <div class="logo-section">
+            <button id="back-btn">BACK</button>
+
+            <img src="HRM.jpeg" class="logo-img" alt="Logo">
+            <span class="logo-text">HRM_GALAXY_FM</span>
+        </div>
+
+        <form id="searchForm" action="javascript:void(0);">
+            <div class="search-container" style="position: relative; display: flex; align-items: center;">
+                <input type="text" id="countrySearch" placeholder="Search country..." autocomplete="off">
+
+                <div id="searchActionBtn"
+                    style="position: absolute; right: 10px; cursor: pointer; font-size: 18px; color: #aaa;">🔍</div>
+            </div>
+        </form>
+    </nav>
+
+    <div id="radioPlayer" class="modern-player">
+        <div class="player-header">
+            <span id="playerLocation">📍 Select a Country</span>
+            <button id="minimizePlayer" title="Minimize">—</button>
+        </div>
+
+        <div class="player-main">
+            <div class="station-disc">📀</div>
+            <div class="station-details">
+                <h4 id="currentStation">No Station Playing</h4>
+                <p id="currentGenre">Live Radio</p>
+            </div>
+        </div>
+
+        <div class="player-controls">
+            <div class="main-buttons">
+                <button id="prevBtn" class="nav-btn">⏮</button>
+                <button id="playPauseBtn" class="play-btn">▶</button>
+                <button id="nextBtn" class="nav-btn">⏭</button>
+            </div>
+
+            <div class="extra-controls">
+                <button id="muteBtn">🔊</button>
+                <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.08">
+            </div>
+        </div>
+    </div>
+
+    <div id="globeViz"></div>
+
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
