@@ -394,11 +394,11 @@ body {
 }
 
 #volumeSlider {
-    flex: 1;
+    width: 100%;
     -webkit-appearance: none;
     appearance: none;
     height: 4px;
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.3);
     border-radius: 2px;
     outline: none;
     cursor: pointer;
@@ -407,23 +407,18 @@ body {
 #volumeSlider::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 12px;
-    height: 12px;
+    width: 14px;
+    height: 14px;
     background: #00ff00;
     border-radius: 50%;
-    cursor: pointer;
-    box-shadow: 0 0 5px #00ff00;
-    margin-top: -4px;
+    box-shadow: 0 0 6px #00ff00;
 }
 
 #volumeSlider::-moz-range-thumb {
-    width: 12px;
-    height: 12px;
+    width: 14px;
+    height: 14px;
     background: #00ff00;
-    border: none;
     border-radius: 50%;
-    cursor: pointer;
-    box-shadow: 0 0 5px #00ff00;
 }
 
 #muteBtn {

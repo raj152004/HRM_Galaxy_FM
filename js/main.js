@@ -433,14 +433,14 @@ async function updatePlayer(station, countryName, index) {
 
     function playStream() {
         if (attemptIndex >= streamsToTry.length) {
-            showToast("🚫 All servers failed. Station offline.");
+            showToast("Just a sec for playing FM.");
             isPlaying = false;
             updatePlayPauseIcon();
             return;
         }
 
         const currentStream = streamsToTry[attemptIndex];
-        showToast(attemptIndex === 0 ? `Connecting... 📡` : `Trying Server ${attemptIndex + 1}... 🔄`);
+        showToast(attemptIndex === 0 ? `Near Connecting... 📡` : `Catch Server ${attemptIndex + 1}... 🔄`);
         console.log(`Attempting: ${currentStream.type} -> ${currentStream.url}`);
 
         // Cleanup old instance
@@ -737,3 +737,42 @@ function dragEnd() {
 world.controls().autoRotate = true;
 
 world.controls().autoRotateSpeed = 0.5;
+
+const audio = document.getElementById("audio"); // tumhara radio / music
+const volumeSlider = document.getElementById("volumeSlider");
+const muteBtn = document.getElementById("muteBtn");
+
+// initial volume
+audio.volume = volumeSlider.value;
+volumeSlider.addEventListener("input", () => {
+    audio.volume = volumeSlider.value;
+    updateMuteIcon();
+});
+volumeSlider.addEventListener("click", (e) => {
+    const rect = volumeSlider.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+    const width = rect.width;
+
+    let volume = clickX / width;
+    volume = Math.min(Math.max(volume, 0), 1);
+
+    volumeSlider.value = volume;
+    audio.volume = volume;
+    updateMuteIcon();
+});
+
+// mute / unmute button
+muteBtn.addEventListener("click", () => {
+    audio.muted = !audio.muted;
+    updateMuteIcon();
+});
+
+function updateMuteIcon() {
+    if (audio.muted || audio.volume === 0) {
+        muteBtn.textContent = "🔇";
+    } else if (audio.volume < 0.5) {
+        muteBtn.textContent = "🔉";
+    } else {
+        muteBtn.textContent = "🔊";
+    }
+}
